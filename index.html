@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VINTAD VIDEO TOOL</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#080b12;color:#fff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ padding:22px 6%;display:flex;
+ justify-content:space-between;align-items:center;
+ border-bottom:1px solid #202635;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:#42a5ff}
+.tag{color:#9ba7ba;font-size:11px}
+main{max-width:850px;margin:55px auto;padding:20px}
+.hero{text-align:center;margin-bottom:35px}
+.hero h1{font-size:36px;margin-bottom:13px}
+.hero h1 span{color:#42a5ff}
+.hero p{color:#9ba7ba;line-height:1.7}
+.panel{
+ background:#111724;border:1px solid #263247;
+ border-radius:18px;padding:25px;
+}
+.label{font-size:14px;font-weight:bold;margin:20px 0 12px}
+.upload{
+ border:2px dashed #35445d;border-radius:14px;
+ padding:35px 15px;text-align:center;
+ cursor:pointer;background:#0c1320;
+}
+.upload:hover{border-color:#42a5ff}
+.upload .symbol{font-size:38px;color:#42a5ff}
+.upload p{color:#aab5c6;font-size:13px;margin-top:10px}
+#preview{max-width:100%;max-height:260px;
+ display:none;margin:18px auto 0;border-radius:10px}
+textarea,select{
+ width:100%;padding:15px;border-radius:10px;
+ border:1px solid #303d51;background:#0b111d;
+ color:white;font-size:14px;outline:none;
+}
+textarea{height:100px;resize:vertical}
+textarea:focus,select:focus{border-color:#42a5ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+button{
+ width:100%;margin-top:25px;padding:16px;
+ background:linear-gradient(100deg,#1677f5,#36b9ff);
+ border:0;border-radius:11px;color:white;
+ font-size:16px;font-weight:bold;cursor:pointer;
+}
+button:active{opacity:.8}
+#message{margin-top:17px;color:#aab5c6;
+ font-size:13px;text-align:center;line-height:1.6}
+footer{text-align:center;color:#69778b;
+ padding:30px 15px;font-size:12px}
+@media(max-width:550px){
+ main{margin:30px auto;padding:15px}
+ .hero h1{font-size:28px}
+ .panel{padding:18px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">VINTAD <span>VIDEO TOOL</span></div>
+  <div class="tag">AI IMAGE TO VIDEO GENERATOR</div>
+ </div>
+ <div style="color:#42a5ff;font-size:12px">● ONLINE</div>
+</header>
+
+<main>
+ <section class="hero">
+  <h1>Bring Images <span>To Life</span></h1>
+  <p>Transform your static images into stunning cinematic videos with AI.</p>
+ </section>
+
+ <section class="panel">
+  <div class="label">01 — Upload Your Image</div>
+  <label class="upload" for="imageInput">
+   <div class="symbol">＋</div>
+   <strong>Click to Upload Image</strong>
+   <p>Choose JPG, PNG or WEBP image</p>
+   <img id="preview" alt="Image preview">
+  </label>
+  <input id="imageInput" type="file"
+   accept="image/png,image/jpeg,image/webp"
+   hidden>
+
+  <div class="label">02 — Describe Your Video</div>
+  <textarea id="prompt"
+   placeholder="Describe how you want your image to move..."></textarea>
+
+  <div class="grid">
+   <div>
+    <div class="label">Duration</div>
+    <select id="duration">
+     <option value="5">5 Seconds</option>
+     <option value="10">10 Seconds</option>
+    </select>
+   </div>
+   <div>
+    <div class="label">Aspect Ratio</div>
+    <select id="ratio">
+     <option>16:9 Landscape</option>
+     <option>9:16 Portrait</option>
+     <option>1:1 Square</option>
+    </select>
+   </div>
+  </div>
+
+  <button onclick="generateVideo()">
+   ✨ Generate AI Video
+  </button>
+  <div id="message">
+   Upload an image and describe your video to get started.
+  </div>
+ </section>
+</main>
+
+<footer>
+ VINTAD VIDEO TOOL © 2026<br><br>
+ Bring Your Images To Life With AI.
+</footer>
+
+<script>
+const input=document.getElementById('imageInput');
+const preview=document.getElementById('preview');
+let selectedImage=null;
+
+input.addEventListener('change',()=>{
+ const file=input.files[0];
+ if(!file)return;
+ if(file.size>10*1024*1024){
+  alert('Please select an image under 10 MB.');
+  input.value='';
+  return;
+ }
+ selectedImage=file;
+ preview.src=URL.createObjectURL(file);
+ preview.style.display='block';
+});
+
+function generateVideo(){
+ const prompt=document.getElementById('prompt').value.trim();
+ const message=document.getElementById('message');
+
+ if(!selectedImage){
+  message.textContent='Please upload an image first.';
+  return;
+ }
+ if(!prompt){
+  message.textContent='Please describe your video first.';
+  return;
+ }
+
+ message.textContent=
+ 'Your image and prompt are ready. AI generation service is not connected yet. It will be added in the next development step.';
+}
+</script>
+</body>
+</html>
